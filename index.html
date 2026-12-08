@@ -19,12 +19,11 @@ body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.6 var(--san
 /* ---------------------------------------------------------- cabeçalho */
 .brasao-topo{background:var(--tinta);color:#fff;padding:20px 26px;
   border-bottom:2px solid var(--dourado);
-  display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left}
+  display:flex;align-items:center;justify-content:center;gap:26px;text-align:left}
 .brasao-topo img{height:98px;width:auto;display:block;flex:none}
-/* Contrapeso do brasão: sem ele o título ficaria centralizado apenas
-   no espaço à esquerda da imagem, e não no meio do cabeçalho. */
-.cabecalho-espaco{width:71px;flex:none}
-.cabecalho-texto{flex:1;min-width:0;text-align:center}
+/* O conjunto título + brasão é que se centraliza, e não cada um
+   por si: assim o brasão fica colado ao título, não na ponta. */
+.cabecalho-texto{flex:none;min-width:0;text-align:center}
 .orgao{font-family:var(--serifa);font-size:12.5px;letter-spacing:.18em;
   text-transform:uppercase;color:#cfc6ae;margin:0 0 3px}
 .setor{font-family:var(--serifa);font-size:19px;letter-spacing:.1em;
@@ -33,7 +32,6 @@ body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.6 var(--san
 @media(max-width:620px){
   .brasao-topo{flex-direction:column-reverse;text-align:center;gap:14px;padding:22px 16px}
   .brasao-topo img{height:86px}
-  .cabecalho-espaco{display:none}
 }
 .titulo-sistema{font-family:var(--serifa);font-size:14px;letter-spacing:.07em;
   color:#e6e0d2;margin:0;font-style:italic}
@@ -112,7 +110,6 @@ tr:nth-child(even) td{background:#faf8f4}
 <body>
 
 <header class="brasao-topo">
-  <div class="cabecalho-espaco" aria-hidden="true"></div>
   <div class="cabecalho-texto">
     <p class="orgao">Polícia Penal do Estado de São Paulo</p>
     <p class="setor">Departamento de Demandas Judiciais</p>
