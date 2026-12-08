@@ -6,171 +6,193 @@
 <title>Controle de Informações — DDJ</title>
 <style>
 :root{
-  --preto:#111317; --grafite:#1e222a; --dourado:#c9a227; --dourado-claro:#f3e6b8;
-  --fundo:#f4f5f7; --papel:#ffffff; --linha:#e1e4ea; --texto:#161a20;
-  --cinza:#666d78; --verde:#1b7a3d; --verde-bg:#e8f6ec;
-  --vermelho:#9e2b25; --vermelho-bg:#fdecea; --ambar-bg:#fff8e1;
+  --tinta:#15171c; --grafite:#262a33; --dourado:#9c7c1f; --dourado-claro:#f0e4bd;
+  --papel:#ffffff; --fundo:#f3f1ec; --linha:#ded9cf; --linha-forte:#c7c0b2;
+  --texto:#1b1d22; --cinza:#6a6459;
+  --verde:#1a5c33; --verde-bg:#eaf3ec; --vermelho:#8c2420; --vermelho-bg:#f8ecea;
+  --serifa:Georgia,"Times New Roman",Times,serif;
+  --sans:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);
-  font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.topo{background:var(--preto);color:#fff;padding:18px 20px;border-bottom:3px solid var(--dourado)}
-.topo h1{margin:0;font-size:17px;letter-spacing:.04em;font-weight:700}
-.topo p{margin:4px 0 0;font-size:12.5px;color:#aeb4bf}
-.abas{display:flex;gap:2px;background:var(--grafite);padding:0 12px;overflow-x:auto}
-.abas button{background:none;border:0;color:#aeb4bf;padding:13px 18px;font-size:14px;
-  font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.6 var(--sans)}
+
+/* ---------------------------------------------------------- cabeçalho */
+.brasao-topo{background:var(--tinta);color:#fff;padding:22px 20px 18px;text-align:center;
+  border-bottom:2px solid var(--dourado)}
+.brasao-topo img{height:78px;width:auto;display:block;margin:0 auto 12px}
+.brasao-topo img[data-falhou]{display:none}
+.orgao{font-family:var(--serifa);font-size:12.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:#cfc6ae;margin:0 0 3px}
+.setor{font-family:var(--serifa);font-size:19px;letter-spacing:.1em;
+  text-transform:uppercase;margin:0;font-weight:400}
+.regua{height:1px;background:var(--dourado);width:74px;margin:13px auto 11px;opacity:.75}
+.titulo-sistema{font-family:var(--serifa);font-size:14px;letter-spacing:.07em;
+  color:#e6e0d2;margin:0;font-style:italic}
+
+.abas{display:flex;justify-content:center;gap:0;background:var(--grafite);
+  padding:0 12px;overflow-x:auto}
+.abas button{background:none;border:0;color:#b8b2a5;padding:12px 24px;font-size:13px;
+  font-family:var(--serifa);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap}
 .abas button[aria-selected="true"]{color:#fff;border-bottom-color:var(--dourado)}
-main{max-width:1280px;margin:0 auto;padding:22px 16px 60px}
+
+main{max-width:1280px;margin:0 auto;padding:24px 16px 50px}
 .colunas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  gap:16px;align-items:start}
+  gap:18px;align-items:start}
 @media(max-width:940px){.colunas{grid-template-columns:1fr}}
-.achado{border:1px solid var(--linha);border-radius:9px;padding:13px 15px;margin-bottom:10px}
-.achado:last-child{margin-bottom:0}
-.achado .quem{font-size:15px;font-weight:700;margin-bottom:2px}
-.achado .com{font-size:13.5px;color:var(--texto);margin-bottom:8px}
-.achado .com strong{color:var(--preto)}
-.achado dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13px}
-.achado dt{color:var(--cinza);font-weight:600;white-space:nowrap}
-.achado dd{margin:0}
-.lista-achados{max-height:560px;overflow-y:auto}
-.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:10px;
-  padding:22px;margin-bottom:16px}
-.cartao h2{margin:0 0 4px;font-size:15px;letter-spacing:.03em;text-transform:uppercase}
-.cartao .sub{margin:0 0 18px;color:var(--cinza);font-size:13px}
-label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;
+
+/* ------------------------------------------------------------ cartões */
+.cartao{background:var(--papel);border:1px solid var(--linha);border-top:3px solid var(--tinta);
+  border-radius:2px;padding:24px 26px;margin-bottom:18px}
+.cartao h2{font-family:var(--serifa);margin:0 0 3px;font-size:16px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:400}
+.cartao .sub{margin:0 0 20px;color:var(--cinza);font-size:13px;font-family:var(--serifa);
+  font-style:italic;padding-bottom:12px;border-bottom:1px solid var(--linha)}
+
+label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;
   text-transform:uppercase;color:var(--cinza);margin:0 0 6px}
-.campo{margin-bottom:15px}
+.campo{margin-bottom:16px}
 select,input{width:100%;padding:11px 12px;font-size:15px;font-family:inherit;
-  border:1px solid #c9ced8;border-radius:7px;background:var(--ambar-bg);color:var(--texto)}
-select:focus,input:focus{outline:2px solid var(--dourado);outline-offset:-1px}
-.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  border:1px solid var(--linha-forte);border-radius:2px;background:#fdfcf9;color:var(--texto)}
+select:focus,input:focus{outline:2px solid var(--dourado);outline-offset:-1px;background:#fff}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:620px){.dupla{grid-template-columns:1fr}}
-button.acao{background:var(--preto);color:var(--dourado-claro);border:0;border-radius:7px;
-  padding:13px 26px;font-size:15px;font-weight:700;letter-spacing:.03em;cursor:pointer}
+
+button.acao{background:var(--tinta);color:var(--dourado-claro);border:1px solid var(--tinta);
+  border-radius:2px;padding:12px 30px;font-size:13px;font-family:var(--serifa);
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 button.acao:hover{background:#000}
 button.acao:disabled{opacity:.5;cursor:default}
-.aviso{margin-top:14px;padding:12px 14px;border-radius:7px;font-size:14px;display:none}
-.aviso.ok{display:block;background:var(--verde-bg);color:var(--verde);border:1px solid #bfe3ca}
-.aviso.erro{display:block;background:var(--vermelho-bg);color:var(--vermelho);border:1px solid #f3c9c5}
-.numerao{font-size:30px;font-weight:800;letter-spacing:.02em;display:block;margin-bottom:2px}
+
+.aviso{margin-top:18px;padding:14px 16px;border-radius:2px;font-size:14px;display:none}
+.aviso.ok{display:block;background:var(--verde-bg);color:var(--verde);border-left:3px solid var(--verde)}
+.aviso.erro{display:block;background:var(--vermelho-bg);color:var(--vermelho);border-left:3px solid var(--vermelho)}
+.numerao{font-family:var(--serifa);font-size:27px;font-weight:400;letter-spacing:.03em;
+  display:block;margin-bottom:3px}
+
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:var(--preto);color:#fff;font-size:11px;letter-spacing:.05em;
+th{background:var(--tinta);color:#fff;font-size:10.5px;letter-spacing:.09em;
   text-transform:uppercase;padding:10px 11px;text-align:left;font-weight:700}
 td{padding:10px 11px;border-bottom:1px solid var(--linha);vertical-align:top}
-tr:nth-child(even) td{background:#fafbfc}
+tr:nth-child(even) td{background:#faf8f4}
 .num{text-align:center;white-space:nowrap}
-.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
-.tag.livre{background:var(--verde-bg);color:var(--verde)}
-.tag.cheio{background:var(--vermelho-bg);color:var(--vermelho)}
-.tag.neutro{background:#eef0f4;color:var(--cinza)}
-.vazio{padding:26px;text-align:center;color:var(--cinza);font-size:14px}
+.vazio{padding:28px;text-align:center;color:var(--cinza);font-size:14px;
+  font-family:var(--serifa);font-style:italic}
 .rolagem{overflow-x:auto}
-.nota{font-size:12.5px;color:var(--cinza);margin-top:12px}
+.nota{font-size:12.5px;color:var(--cinza);margin-top:14px;font-family:var(--serifa);font-style:italic}
 .oculto{display:none}
-.carregando{color:var(--cinza);font-size:13px;padding:10px 0}
+.carregando{color:var(--cinza);font-size:13px;padding:10px 0;
+  font-family:var(--serifa);font-style:italic}
+
+.achado{border:1px solid var(--linha);border-left:3px solid var(--dourado);
+  border-radius:2px;padding:14px 16px;margin-bottom:11px}
+.achado:last-child{margin-bottom:0}
+.achado .quem{font-family:var(--serifa);font-size:16px;margin-bottom:3px}
+.achado .com{font-size:13.5px;color:var(--cinza);margin-bottom:9px}
+.achado .com strong{color:var(--texto)}
+.achado dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13px}
+.achado dt{color:var(--cinza);font-weight:600;white-space:nowrap;font-size:11.5px;
+  letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.achado dd{margin:0}
+.lista-achados{max-height:560px;overflow-y:auto}
+
+.rodape{text-align:center;font-family:var(--serifa);font-size:12px;font-style:italic;
+  color:var(--cinza);padding:0 16px 40px}
 </style>
 </head>
 <body>
 
-<div class="topo">
-  <h1>CONTROLE DE INFORMAÇÕES — DDJ</h1>
-  <p>Departamento de Demandas Judiciais · Polícia Penal de São Paulo</p>
-</div>
+<header class="brasao-topo">
+  <img src="brasao.png" alt="Brasão da Polícia Penal do Estado de São Paulo"
+       onerror="this.setAttribute('data-falhou','1')">
+  <p class="orgao">Polícia Penal do Estado de São Paulo</p>
+  <p class="setor">Departamento de Demandas Judiciais</p>
+  <div class="regua"></div>
+  <p class="titulo-sistema">Controle de Informações</p>
+</header>
 
-<div class="abas" role="tablist">
-  <button role="tab" aria-selected="true"  data-tela="cadastro">Cadastrar e pesquisar</button>
+<nav class="abas" role="tablist">
+  <button role="tab" aria-selected="true"  data-tela="cadastro">Cadastro e consulta</button>
   <button role="tab" aria-selected="false" data-tela="painel">Painel</button>
-</div>
+</nav>
 
 <main>
 
-  <!-- ============================================ CADASTRO -->
   <section id="tela-cadastro">
    <div class="colunas">
+
     <div>
-    <div class="cartao">
-      <h2>Cadastrar informação</h2>
-      <p class="sub">O número é gerado quando você confirma. Não existe risco de dois iguais.</p>
+      <div class="cartao">
+        <h2>Cadastro de informação</h2>
+        <p class="sub">O número é atribuído no momento da confirmação, em sequência única do Departamento.</p>
 
-      <div class="campo">
-        <label for="f-nome">1. Seu nome</label>
-        <select id="f-nome"><option value="">—</option></select>
-      </div>
-      <div class="campo">
-        <label for="f-demanda">2. Demanda</label>
-        <select id="f-demanda"><option value="">—</option></select>
-      </div>
-      <div class="campo" id="campo-assunto">
-        <label for="f-assunto">3. Assunto</label>
-        <select id="f-assunto"><option value="">—</option></select>
-      </div>
-      <div class="campo oculto" id="campo-outro">
-        <label for="f-outro">Qual é o assunto?</label>
-        <input id="f-outro" type="text" placeholder="Escreva o nome do instituto, não o caso concreto">
-      </div>
-      <div class="dupla">
         <div class="campo">
-          <label for="f-processo">4. Nº do processo</label>
-          <input id="f-processo" type="text" placeholder="0000000-00.0000.0.00.0000">
+          <label for="f-nome">1. Servidor responsável</label>
+          <select id="f-nome"><option value="">—</option></select>
         </div>
         <div class="campo">
-          <label for="f-interessado">5. Nome do servidor</label>
-          <input id="f-interessado" type="text" placeholder="Nome de quem move a ação">
+          <label for="f-demanda">2. Demanda</label>
+          <select id="f-demanda"><option value="">—</option></select>
         </div>
-      </div>
+        <div class="campo" id="campo-assunto">
+          <label for="f-assunto">3. Assunto</label>
+          <select id="f-assunto"><option value="">—</option></select>
+        </div>
+        <div class="campo oculto" id="campo-outro">
+          <label for="f-outro">Qual é o assunto?</label>
+          <input id="f-outro" type="text" placeholder="Nome do instituto, não o caso concreto">
+        </div>
+        <div class="dupla">
+          <div class="campo">
+            <label for="f-processo">4. Nº do processo</label>
+            <input id="f-processo" type="text" placeholder="0000000-00.0000.0.00.0000">
+          </div>
+          <div class="campo">
+            <label for="f-interessado">5. Servidor interessado</label>
+            <input id="f-interessado" type="text" placeholder="Parte autora da ação">
+          </div>
+        </div>
 
-      <button class="acao" id="btn-cadastrar">CADASTRAR</button>
-      <div class="aviso" id="aviso-cadastro"></div>
-    </div>
-
-    <div class="cartao">
-      <h2>Minha disponibilidade</h2>
-      <p class="sub">Serve para a chefia saber quem pode receber mais processos.</p>
-      <div class="campo">
-        <label for="f-status">Como estou hoje</label>
-        <select id="f-status"><option value="">—</option></select>
+        <button class="acao" id="btn-cadastrar">Cadastrar</button>
+        <div class="aviso" id="aviso-cadastro"></div>
       </div>
-      <button class="acao" id="btn-status">ATUALIZAR</button>
-      <div class="aviso" id="aviso-status"></div>
-      <p class="nota">Vale o nome escolhido no campo 1 acima.</p>
-    </div>
     </div>
 
     <div>
-    <div class="cartao">
-      <h2>Onde está o processo</h2>
-      <p class="sub">Pesquise pelo número do processo ou por parte do nome do servidor.</p>
-      <div class="campo">
-        <label for="f-busca">Pesquisar</label>
-        <input id="f-busca" type="search" placeholder="Número do processo ou nome do servidor">
+      <div class="cartao">
+        <h2>Localização do processo</h2>
+        <p class="sub">Consulta por número do processo ou por nome do servidor interessado.</p>
+        <div class="campo">
+          <label for="f-busca">Pesquisar</label>
+          <input id="f-busca" type="search" placeholder="Número do processo ou nome do servidor">
+        </div>
+        <div id="resultado-busca"></div>
       </div>
-      <div id="resultado-busca"></div>
     </div>
-    </div>
+
    </div>
   </section>
 
-  <!-- ============================================ PAINEL -->
   <section id="tela-painel" class="oculto">
     <div class="cartao">
-      <h2>Equipe</h2>
-      <p class="sub">Quanto cada um produziu e como está hoje.</p>
+      <h2>Produção por servidor</h2>
+      <p class="sub">Informações cadastradas no exercício, por servidor e por demanda.</p>
       <div id="resultado-painel" class="carregando">Carregando…</div>
     </div>
     <div class="cartao">
       <h2>Últimos cadastros</h2>
+      <p class="sub">Dez registros mais recentes.</p>
       <div id="resultado-ultimos" class="carregando">Carregando…</div>
     </div>
   </section>
 
 </main>
 
+<p class="rodape">Departamento de Demandas Judiciais · Polícia Penal do Estado de São Paulo</p>
+
 <script>
 /* ------------------------------------------------------------------
-   ENDEREÇO DO SCRIPT
-   Cole aqui a URL do app da Web gerada pelo Apps Script.
-   Termina em /exec
+   ENDEREÇO DO SCRIPT — URL do app da Web do Apps Script, terminada em /exec
    ------------------------------------------------------------------ */
 const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbw1g-NIj7b-YJ0meZsV82QIapPuYBWpuir2fcdTJM5rhyror0Q986gSUGkl_gFRiSYn/exec';
 
@@ -194,17 +216,13 @@ const $ = id => document.getElementById(id);
 const escapar = t => String(t == null ? '' : t)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function mostrar(el, texto, tipo) {
-  el.className = 'aviso ' + tipo;
-  el.innerHTML = texto;
-}
+function mostrar(el, texto, tipo) { el.className = 'aviso ' + tipo; el.innerHTML = texto; }
 
 function encher(sel, itens, rotulo) {
   sel.innerHTML = '<option value="">—</option>' +
     itens.map(i => `<option value="${escapar(rotulo(i))}">${escapar(rotulo(i))}</option>`).join('');
 }
 
-/* ------------------------------------------------------------- abas */
 document.querySelectorAll('.abas button').forEach(b => {
   b.addEventListener('click', () => {
     document.querySelectorAll('.abas button').forEach(o => o.setAttribute('aria-selected', o === b));
@@ -214,7 +232,6 @@ document.querySelectorAll('.abas button').forEach(b => {
   });
 });
 
-/* --------------------------------------------------------- arranque */
 async function iniciar() {
   try {
     const r = await chamar({ acao: 'listas' });
@@ -223,14 +240,12 @@ async function iniciar() {
     encher($('f-nome'), LISTAS.servidores, s => s.nome);
     encher($('f-demanda'), LISTAS.demandas, d => d.nome);
     encher($('f-assunto'), LISTAS.assuntos.concat(['Outros']), a => a);
-    encher($('f-status'), LISTAS.status, s => s);
   } catch (e) {
     mostrar($('aviso-cadastro'), escapar(e.message) +
-      ' Recarregue a página; se continuar, avise o responsável pela planilha.', 'erro');
+      ' Recarregue a página; se persistir, avise o responsável pela planilha.', 'erro');
   }
 }
 
-/* ---------------------------------------------- regra de cada demanda */
 function regraAtual() {
   const d = LISTAS.demandas.find(x => x.nome === $('f-demanda').value);
   const regra = d ? (d.regra || '') : '';
@@ -249,20 +264,19 @@ $('f-assunto').addEventListener('change', () => {
   if (outros) $('f-outro').focus();
 });
 
-/* ------------------------------------------------------- cadastrar */
 $('btn-cadastrar').addEventListener('click', async () => {
   const b = $('btn-cadastrar'), aviso = $('aviso-cadastro');
   const r = regraAtual();
   let assunto = $('f-assunto').value;
   if (assunto === 'Outros') assunto = $('f-outro').value.trim();
 
-  if (!$('f-nome').value)        return mostrar(aviso, 'Escolha o seu nome no campo 1.', 'erro');
-  if (!$('f-demanda').value)     return mostrar(aviso, 'Escolha a demanda no campo 2.', 'erro');
-  if (r.temAssunto && !assunto)  return mostrar(aviso, 'Escolha o assunto no campo 3.', 'erro');
+  if (!$('f-nome').value)       return mostrar(aviso, 'Selecione o servidor responsável no campo 1.', 'erro');
+  if (!$('f-demanda').value)    return mostrar(aviso, 'Selecione a demanda no campo 2.', 'erro');
+  if (r.temAssunto && !assunto) return mostrar(aviso, 'Selecione o assunto no campo 3.', 'erro');
   if (!$('f-interessado').value.trim())
-    return mostrar(aviso, 'Informe o nome do servidor no campo 5. É por ele que o processo é localizado depois.', 'erro');
+    return mostrar(aviso, 'Informe o servidor interessado no campo 5. É por ele que o processo é localizado.', 'erro');
 
-  b.disabled = true; b.textContent = 'CADASTRANDO…';
+  b.disabled = true; b.textContent = 'Cadastrando…';
   try {
     const res = await chamar({
       acao: 'cadastrar', nome: $('f-nome').value, demanda: $('f-demanda').value,
@@ -275,7 +289,7 @@ $('btn-cadastrar').addEventListener('click', async () => {
         `${escapar(res.interessado)} · ${escapar(res.assunto)} · ${escapar(res.data)}`, 'ok');
     } else {
       mostrar(aviso, `<strong>${escapar(res.demanda)} registrado em ${escapar(res.data)}.</strong><br>` +
-        `${escapar(res.interessado)} — esta demanda não gera número de informação.`, 'ok');
+        `${escapar(res.interessado)} — demanda sem numeração de informação.`, 'ok');
     }
     if (!LISTAS.assuntos.includes(assunto) && r.temAssunto) {
       LISTAS.assuntos.push(assunto); LISTAS.assuntos.sort();
@@ -285,60 +299,42 @@ $('btn-cadastrar').addEventListener('click', async () => {
     $('f-processo').value = ''; $('f-interessado').value = '';
     $('campo-outro').classList.add('oculto');
   } catch (e) {
-    mostrar(aviso, escapar(e.message) + ' Nada foi cadastrado — tente de novo.', 'erro');
+    mostrar(aviso, escapar(e.message) + ' Nada foi cadastrado — tente novamente.', 'erro');
   } finally {
-    b.disabled = false; b.textContent = 'CADASTRAR';
+    b.disabled = false; b.textContent = 'Cadastrar';
   }
 });
 
-/* --------------------------------------------------- disponibilidade */
-$('btn-status').addEventListener('click', async () => {
-  const b = $('btn-status'), aviso = $('aviso-status');
-  if (!$('f-nome').value)   return mostrar(aviso, 'Escolha o seu nome no campo 1 antes de atualizar.', 'erro');
-  if (!$('f-status').value) return mostrar(aviso, 'Escolha como você está hoje.', 'erro');
-  b.disabled = true; b.textContent = 'ATUALIZANDO…';
-  try {
-    const res = await chamar({ acao: 'status', nome: $('f-nome').value, status: $('f-status').value });
-    if (!res.ok) throw new Error(res.erro);
-    mostrar(aviso, `Disponibilidade atualizada para <strong>${escapar(res.status)}</strong> em ${escapar(res.data)}.`, 'ok');
-  } catch (e) {
-    mostrar(aviso, escapar(e.message), 'erro');
-  } finally {
-    b.disabled = false; b.textContent = 'ATUALIZAR';
-  }
-});
-
-/* --------------------------------------------------------- pesquisa */
 let relogioBusca;
 $('f-busca').addEventListener('input', () => {
   clearTimeout(relogioBusca);
   const termo = $('f-busca').value.trim();
   const alvo = $('resultado-busca');
   if (termo.length < 3) {
-    alvo.innerHTML = termo ? '<div class="vazio">Escreva ao menos três caracteres.</div>' : '';
+    alvo.innerHTML = termo ? '<div class="vazio">Informe ao menos três caracteres.</div>' : '';
     return;
   }
-  alvo.innerHTML = '<div class="carregando">Procurando…</div>';
+  alvo.innerHTML = '<div class="carregando">Consultando…</div>';
   relogioBusca = setTimeout(async () => {
     try {
       const res = await chamar({ acao: 'buscar', termo: termo });
       if (!res.ok) throw new Error(res.erro);
       if (!res.achados.length) {
-        alvo.innerHTML = '<div class="vazio">Nada encontrado para <strong>' +
+        alvo.innerHTML = '<div class="vazio">Nenhum registro para <strong>' +
           escapar(termo) + '</strong>.</div>';
         return;
       }
       alvo.innerHTML =
-        `<p class="nota">${res.total} encontrado(s)${res.total > res.achados.length ?
-          ', mostrando os ' + res.achados.length + ' mais recentes' : ''}.</p>` +
+        `<p class="nota">${res.total} registro(s)${res.total > res.achados.length ?
+          ', exibidos os ' + res.achados.length + ' mais recentes' : ''}.</p>` +
         '<div class="lista-achados">' +
         res.achados.map(a => `<div class="achado">
             <div class="quem">${escapar(a.interessado)}</div>
-            <div class="com">está com <strong>${escapar(a.servidor)}</strong></div>
+            <div class="com">instruído por <strong>${escapar(a.servidor)}</strong></div>
             <dl>
               <dt>Processo</dt><dd>${escapar(a.processo) || '—'}</dd>
               <dt>Assunto</dt><dd>${escapar(a.assunto)}</dd>
-              <dt>Informação</dt><dd>${a.numero ? 'nº ' + a.numero : 'sem número'} · ${escapar(a.data)}</dd>
+              <dt>Informação</dt><dd>${a.numero ? 'nº ' + a.numero : 'sem numeração'} · ${escapar(a.data)}</dd>
             </dl></div>`).join('') +
         '</div>';
     } catch (e) {
@@ -347,7 +343,6 @@ $('f-busca').addEventListener('input', () => {
   }, 350);
 });
 
-/* ----------------------------------------------------------- painel */
 async function carregarPainel() {
   const alvoE = $('resultado-painel'), alvoU = $('resultado-ultimos');
   alvoE.className = 'carregando'; alvoE.textContent = 'Carregando…';
@@ -356,29 +351,23 @@ async function carregarPainel() {
     const res = await chamar({ acao: 'painel' });
     if (!res.ok) throw new Error(res.erro);
 
-    const cls = s => s === 'Atarefado' ? 'cheio'
-      : (s === 'Disponível' || s === 'Quero mais processos') ? 'livre' : 'neutro';
-
     alvoE.className = '';
     alvoE.innerHTML =
-      `<p class="nota">${res.total} registro(s) no ano · último número gerado: ${res.ultimoNumero || '—'}</p>` +
       '<div class="rolagem"><table><thead><tr><th>Servidor</th>' +
       res.demandas.map(d => `<th class="num">${escapar(d)}</th>`).join('') +
-      '<th class="num">Total</th><th class="num">No mês</th>' +
-      '<th>Como está</th><th class="num">Desde</th></tr></thead><tbody>' +
+      '<th class="num">Total</th><th class="num">No mês</th></tr></thead><tbody>' +
       res.servidores.map(s => `<tr>
         <td>${escapar(s.nome)}</td>
         ${res.demandas.map(d => `<td class="num">${s.demandas[d] || 0}</td>`).join('')}
         <td class="num"><strong>${s.total}</strong></td>
-        <td class="num">${s.mes}</td>
-        <td>${s.status ? `<span class="tag ${cls(s.status)}">${escapar(s.status)}</span>` : '—'}</td>
-        <td class="num">${escapar(s.atualizado || '—')}</td></tr>`).join('') +
-      '</tbody></table></div>';
+        <td class="num">${s.mes}</td></tr>`).join('') +
+      '</tbody></table></div>' +
+      `<p class="nota">${res.total} registro(s) no exercício · última informação numerada: ${res.ultimoNumero || '—'}</p>`;
 
     alvoU.className = '';
     alvoU.innerHTML = res.ultimos.length
       ? '<div class="rolagem"><table><thead><tr><th class="num">Nº</th><th class="num">Data</th>' +
-        '<th>Responsável</th><th>Nome do servidor</th><th>Assunto</th><th>Nº do processo</th>' +
+        '<th>Responsável</th><th>Servidor interessado</th><th>Assunto</th><th>Nº do processo</th>' +
         '</tr></thead><tbody>' +
         res.ultimos.map(u => `<tr>
           <td class="num">${u.numero || '—'}</td>
@@ -388,7 +377,7 @@ async function carregarPainel() {
           <td>${escapar(u.assunto)}</td>
           <td>${escapar(u.processo)}</td></tr>`).join('') +
         '</tbody></table></div>'
-      : '<div class="vazio">Nenhum cadastro ainda.</div>';
+      : '<div class="vazio">Nenhum cadastro registrado.</div>';
   } catch (e) {
     alvoE.className = ''; alvoE.innerHTML = '<div class="vazio">' + escapar(e.message) + '</div>';
     alvoU.className = ''; alvoU.innerHTML = '';
